@@ -6,13 +6,13 @@
 /*   By: bcosta-b <bcosta-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/21 19:38:49 by bcosta-b          #+#    #+#             */
-/*   Updated: 2026/01/21 19:41:02 by bcosta-b         ###   ########.fr       */
+/*   Updated: 2026/01/23 12:45:05 by bcosta-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "lexer.h"
 
-char *strndup(const char *s, size_t n)
+char	*ft_strndup(const char *s, size_t n)
 {
 	size_t	len;
 	char	*new_str;
