@@ -6,7 +6,7 @@
 /*   By: bcosta-b <bcosta-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/21 19:40:23 by bcosta-b          #+#    #+#             */
-/*   Updated: 2026/01/27 19:48:48 by bcosta-b         ###   ########.fr       */
+/*   Updated: 2026/01/27 20:05:49 by bcosta-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,12 +36,14 @@ typedef enum e_token_type
 typedef struct s_node
 {
 	void	*next;
+	void	*prev;
 	void	*value;
 }	t_node;
 
 typedef struct s_word
 {
 	struct s_word	*next;
+	struct s_word	*prev;
 	char			*value;
 	int				len;
 	int				expandable;
@@ -56,6 +58,7 @@ typedef struct s_operator
 typedef struct s_token
 {
 	struct s_token	*next;
+	struct s_token	*prev;
 	void			*value;
 	t_token_type	type;
 }	t_token;
