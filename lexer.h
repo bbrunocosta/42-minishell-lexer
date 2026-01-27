@@ -6,7 +6,7 @@
 /*   By: bcosta-b <bcosta-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/21 19:40:23 by bcosta-b          #+#    #+#             */
-/*   Updated: 2026/01/23 13:46:29 by bcosta-b         ###   ########.fr       */
+/*   Updated: 2026/01/27 19:48:48 by bcosta-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,13 +76,14 @@ void		*free_word(void *word);
 void		*free_token(t_token *token, void *free_value(void*) );
 void		*ft_memcpy(void *dst, const void *src, size_t n);
 
+
 int			list_add(t_list *list, void *node);
 char		*strndup(const char *s, size_t n);
-t_char_type	get_char_type(char c);
+t_char_type	get_char_type(const char *str, t_operator **operators);
 
-char		*word_quoted_null(char *str, t_list **words, t_char_type type);
-char		*word_not_quoted_null(char *str, t_list **words);
-char		*word_null(char *str, t_list **parts);
+char		*word_quoted_null(char *str, t_list **words, t_char_type type, t_operator **operators);
+char		*word_not_quoted_null(char *str, t_list **words, t_operator **operators);
+char		*word_null(char *str, t_list **parts, t_operator **operators);
 char		*token_null(char *str, t_list *tokens, t_operator **operators);
 char		*operator_null(char *str, t_operator **operators,
 				t_operator **value);

@@ -10,19 +10,25 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+
 #include "lexer.h"
 
-t_char_type	get_char_type(char c)
+t_char_type get_char_type(const char *str, t_operator **operators)
 {
-	if (c == '\0')
-		return (IS_NULL);
-	if (strchr("<>|", c) != NULL)
-		return (IS_OPERATOR);
-	if (c == '\'')
-		return (IS_SINGLE_QUOTE);
-	if (c == '\"')
-		return (IS_DOUBLE_QUOTE);
-	if (isspace(c))
-		return (IS_WHITESPACE);
-	return (IS_NORMAL);
+	int i = 0;
+	if (!str || *str == '\0')
+		return IS_NULL;
+	while (operators && operators[i]) {
+		int len = operators[i]->length;
+		if (strncmp(str, operators[i]->symbol, len) == 0)
+			return IS_OPERATOR;
+		i++;
+	}
+	if (*str == '\'')
+		return IS_SINGLE_QUOTE;
+	if (*str == '"')
+		return IS_DOUBLE_QUOTE;
+	if (isspace(*str))
+		return IS_WHITESPACE;
+	return IS_NORMAL;
 }
