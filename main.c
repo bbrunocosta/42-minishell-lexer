@@ -6,7 +6,7 @@
 /*   By: bcosta-b <bcosta-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/21 19:59:26 by bcosta-b          #+#    #+#             */
-/*   Updated: 2026/01/27 20:53:49 by bcosta-b         ###   ########.fr       */
+/*   Updated: 2026/01/27 21:00:58 by bcosta-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void	print_ast(t_ast_node *node, int depth)
 	i = 0;
 	while (i < depth)
 	{
-		write(1, "│   ", 4);
+		printf("│   ");
 		i++;
 	}
 
@@ -76,26 +76,26 @@ void	print_ast(t_ast_node *node, int depth)
 		i = 0;
 		while (i < depth)
 		{
-			write(1, "│   ", 4);
+			printf("│   ");
 			i++;
 		}
-		write(1, "├── LEFT:\n", 11);
+		printf("├── LEFT\n");
 		print_ast(node->left, depth + 1);
 
 		/* RIGHT */
 		i = 0;
 		while (i < depth)
 		{
-			write(1, "│   ", 4);
+			printf("│   ");
 			i++;
 		}
-		write(1, "└── RIGHT:\n", 12);
+		printf("└── RIGHT\n");
 		print_ast(node->right, depth + 1);
 	}
 	/* comando simples */
 	else
 	{
-		write(1, "[CMD] ", 6);
+		printf("[CMD] ");
 		tok = node->token;
 		while (tok)
 		{
@@ -114,6 +114,7 @@ void	print_ast(t_ast_node *node, int depth)
 		write(1, "\n", 1);
 	}
 }
+
 
 
 
